@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO // NEO-BRUTALISM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           VARIABLE & RESET (NEO-BRUTALISM CORE)
+           ========================================= */
+        :root {
+            --bg-color: #f4f4f0;
+            --text-color: #000000;
+            --border-main: 4px solid #000000;
+            --shadow-main: 12px 12px 0px #000000;
+            --shadow-hover: 16px 16px 0px #000000;
+            --shadow-active: 4px 4px 0px #000000;
+            
+            /* Brutalist Palette */
+            --color-pink: #ff90e8;
+            --color-yellow: #ffc900;
+            --color-green: #23a094;
+            --color-blue: #90c2ff;
+            --color-orange: #ff4911;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           CUSTOM CURSOR
+           ========================================= */
+        .cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-orange);
+            border: 2px solid #000;
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #000;
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            background-color: var(--bg-color);
+            border-bottom: var(--border-main);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background-color: var(--color-yellow);
+            padding: 0.5rem 1rem;
+            border: var(--border-main);
+            box-shadow: 6px 6px 0px #000;
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: rotate(0deg) scale(1.05);
+            background-color: var(--color-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            border: var(--border-main);
+            background-color: var(--color-blue);
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight {
+            background-color: var(--color-green);
+            color: #fff;
+            padding: 0 1rem;
+            border: var(--border-main);
+            display: inline-block;
+            transform: rotate(1deg);
+        }
+
+        .hero p {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            max-width: 600px;
+            background: var(--color-pink);
+            padding: 1rem 2rem;
+            border: var(--border-main);
+            box-shadow: var(--shadow-main);
+            z-index: 2;
+        }
+
+        /* Brutalist Shapes in Background */
+        .shape {
+            position: absolute;
+            border: var(--border-main);
+            z-index: 1;
+        }
+
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--color-yellow);
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-blue);
+            bottom: 15%;
+            right: 5%;
+            transform: rotate(45deg);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* =========================================
+           MARQUEE SECTION
+           ========================================= */
+        .marquee-container {
+            width: 100%;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 1rem 0;
+            overflow: hidden;
+            border-top: var(--border-main);
+            border-bottom: var(--border-main);
+            position: relative;
+            display: flex;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scrollText 15s linear infinite;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .marquee-content span {
+            margin: 0 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-content span::after {
+            content: "✦";
+            margin-left: 4rem;
+            color: var(--color-yellow);
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* =========================================
+           SERVICES / SKILLS
+           ========================================= */
+        .services {
+            padding: 6rem 3rem;
+            background-color: var(--color-yellow);
+            border-bottom: var(--border-main);
+        }
+
+        .section-title {
+            font-size: 4rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            text-shadow: 4px 4px 0px var(--color-pink);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .card {
+            background-color: var(--bg-color);
+            border: var(--border-main);
+            padding: 2rem;
+            box-shadow: var(--shadow-main);
+            transition: all 0.2s ease-out;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-hover);
+            background-color: var(--color-green);
+            color: #fff;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 4px solid currentcolor;
+            padding-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+        }
+
+        .card-icon {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-orange);
+            border: var(--border-main);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* =========================================
+           PORTFOLIO / PROJECTS
+           ========================================= */
+        .portfolio {
+            padding: 6rem 3rem;
+            background-color: var(--bg-color);
+            border-bottom: var(--border-main);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+
+        .project-card {
+            border: var(--border-main);
+            box-shadow: var(--shadow-main);
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+            group: project;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 350px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--color-blue),
+                var(--color-blue) 20px,
+                #fff 20px,
+                #fff 40px
+            );
+            border-bottom: var(--border-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover .project-image {
+            filter: grayscale(100%) contrast(150%);
+        }
+
+        .project-info {
+            padding: 2rem;
+            background-color: var(--color-pink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-info h3 {
+            font-size: 1.8rem;
+        }
+
+        .btn {
+            background-color: var(--bg-color);
+            border: var(--border-main);
+            padding: 0.8rem 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.1s;
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+            background-color: var(--color-yellow);
+        }
+
+        .btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        /* =========================================
+           CONTACT FORM
+           ========================================= */
+        .contact {
+            padding: 6rem 3rem;
+            background-color: var(--color-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-wrapper {
+            background-color: var(--bg-color);
+            border: var(--border-main);
+            box-shadow: 16px 16px 0px var(--color-orange);
+            padding: 4rem;
+            width: 100%;
+            max-width: 800px;
+            transform: rotate(-1deg);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            background-color: #fff;
+            border: var(--border-main);
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            background-color: var(--color-yellow);
+            box-shadow: 8px 8px 0px #000;
+            transform: translate(-4px, -4px);
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-size: 1.5rem;
+            background-color: var(--color-green);
+            color: #fff;
+            padding: 1.5rem;
+            cursor: none;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 4rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-big-text {
+            font-size: clamp(3rem, 8vw, 10rem);
+            line-height: 1;
+            margin-bottom: 2rem;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--color-yellow);
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Space Mono', monospace;
+            border-top: 2px solid #333;
+            padding-top: 2rem;
+            margin-top: 4rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 2px solid #fff;
+            margin-left: 1rem;
+            transition: all 0.2s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--color-pink);
+            color: #000;
+            border-color: #000;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .project-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 2rem; transform: rotate(0); }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <nav>
+        <div class="logo">LBX.PROJ</div>
+        <div class="nav-links">
+            <a href="#about" class="hover-target">/ TENTANG</a>
+            <a href="#services" class="hover-target">/ SKILLS</a>
+            <a href="#work" class="hover-target">/ PORTFOLIO</a>
+            <a href="#contact" class="hover-target">/ KONTAK</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <h1>VIDEO EDITOR<br><span class="highlight">VISUAL JUNKIE</span></h1>
+        <p>Menghancurkan klip membosankan dan merakitnya menjadi mahakarya visual yang tidak bisa diabaikan.</p>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content" id="marquee">
+            <span>PREMIERE PRO</span>
+            <span>AFTER EFFECTS</span>
+            <span>COLOR GRADING</span>
+            <span>MOTION GRAPHICS</span>
+            <span>DAVINCI RESOLVE</span>
+            <span>SOUND DESIGN</span>
+            <span>PREMIERE PRO</span>
+            <span>AFTER EFFECTS</span>
+            <span>COLOR GRADING</span>
+            <span>MOTION GRAPHICS</span>
+            <span>DAVINCI RESOLVE</span>
+            <span>SOUND DESIGN</span>
+        </div>
+    </div>
+
+    <section id="services" class="services">
+        <h2 class="section-title">ARSENAL SKILL</h2>
+        <div class="grid">
+            <div class="card hover-target">
+                <div class="card-icon">01</div>
+                <h3>OFFLINE EDITING</h3>
+                <p>Memotong, menyusun, dan menciptakan alur cerita yang solid dari ratusan gigabyte footage mentah. Presisi tingkat frame.</p>
+            </div>
+            <div class="card hover-target" style="background-color: var(--color-pink);">
+                <div class="card-icon">02</div>
+                <h3>COLOR GRADING</h3>
+                <p>Bukan sekadar filter. Manipulasi warna tingkat lanjut untuk membangun mood, tone, dan sinematografi yang mencolok.</p>
+            </div>
+            <div class="card hover-target" style="background-color: var(--color-blue);">
+                <div class="card-icon">03</div>
+                <h3>MOTION & VFX</h3>
+                <p>Grafis bergerak, rotoscoping, dan efek visual yang membuat mata audiens tidak berkedip. 100% dynamic.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="portfolio">
+        <h2 class="section-title">ARSIP PROYEK</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div class="project-image" style="background: repeating-linear-gradient(45deg, var(--color-orange), var(--color-orange) 20px, #222 20px, #222 40px);">
+                    <h2 style="color:#fff; background:#000; padding:1rem; border:4px solid #fff;">PROJECT_ALPHA.MP4</h2>
+                </div>
+                <div class="project-info">
+                    <h3>MUSIC VIDEO</h3>
+                    <a href="#" class="btn hover-target">LIHAT PLAY</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: repeating-linear-gradient(-45deg, var(--color-green), var(--color-green) 20px, #fff 20px, #fff 40px);">
+                    <h2 style="background:#000; color:var(--color-green); padding:1rem; border:4px solid #000;">PROJECT_BETA.MOV</h2>
+                </div>
+                <div class="project-info" style="background-color: var(--color-yellow);">
+                    <h3>COMMERCIAL</h3>
+                    <a href="#" class="btn hover-target">LIHAT PLAY</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: radial-gradient(circle, var(--color-pink) 20%, #000 20%, #000 40%, var(--color-pink) 40%); background-size: 50px 50px;">
+                    <h2 style="color:#000; background:#fff; padding:1rem; border:4px solid #000;">DOCUMENTARY_V2.PRPROJ</h2>
+                </div>
+                <div class="project-info" style="background-color: var(--color-blue);">
+                    <h3>DOCUMENTARY</h3>
+                    <a href="#" class="btn hover-target">LIHAT PLAY</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: repeating-radial-gradient(circle, var(--color-yellow), var(--color-yellow) 10px, #000 10px, #000 20px);">
+                    <h2 style="color:#fff; background:var(--color-orange); padding:1rem; border:4px solid #000;">REELS_BATCH.AEP</h2>
+                </div>
+                <div class="project-info" style="background-color: var(--bg-color);">
+                    <h3>SHORT FORM</h3>
+                    <a href="#" class="btn hover-target">LIHAT PLAY</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-wrapper">
+            <h2 style="font-size: 3rem; margin-bottom: 2rem; text-transform: uppercase;">Ayo Mulai Render.</h2>
+            <form id="brutal-form" onsubmit="event.preventDefault(); alert('Pesan telah di-render dan dikirim!');">
+                <div class="form-group">
+                    <label for="name">NAMA IDENTITAS</label>
+                    <input type="text" id="name" required placeholder="Siapa kamu?">
+                </div>
+                <div class="form-group">
+                    <label for="email">ALAMAT TRANSMISI (EMAIL)</label>
+                    <input type="email" id="email" required placeholder="nama@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">DATA PROYEK (PESAN)</label>
+                    <textarea id="message" rows="5" required placeholder="Jelaskan visimu..."></textarea>
+                </div>
+                <button type="submit" class="btn submit-btn hover-target">KIRIM TRANSMISI // HIT ENTER</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-big-text">STAY RAW.</div>
+        <div class="footer-info">
+            <div>
+                <span id="live-time" style="color: var(--color-green); font-weight: bold;">00:00:00</span>
+                <span> // JAKARTA TIME</span>
+            </div>
+            <div class="social-links">
+                <a href="#" class="hover-target">IG</a>
+                <a href="#" class="hover-target">YT</a>
+                <a href="#" class="hover-target">BEHANCE</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        const hoverTargets = document.querySelectorAll('.hover-target, input, textarea');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Update dot instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Update outline with slight delay using animate for smoothness
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add hover effect to cursor when hovering over links/buttons
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(255, 73, 17, 0.2)';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Live Clock for Footer
+        function updateTime() {
+            const timeElement = document.getElementById('live-time');
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            timeElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Pause Marquee on Hover
+        const marquee = document.getElementById('marquee');
+        marquee.addEventListener('mouseenter', () => {
+            marquee.style.animationPlayState = 'paused';
+        });
+        marquee.addEventListener('mouseleave', () => {
+            marquee.style.animationPlayState = 'running';
+        });
+
+        // Scroll Reveal Animation (Brutalist style: sudden appear)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0) rotate(0deg)";
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .project-card').forEach((el, index) => {
+            el.style.opacity = "0";
+            // Random initial rotation for brutalist feel
+            const randomRot = (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 5);
+            el.style.transform = `translateY(50px) rotate(${randomRot}deg)`;
+            el.style.transition = "opacity 0.4s ease-out, transform 0.4s ease-out";
+            el.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
